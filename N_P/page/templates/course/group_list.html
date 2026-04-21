@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3 class="mb-4 fw-bold">Guruhlar ro‘yxati</h3>
+
+<div class="row">
+    {% for gr in groups %}
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-body">
+
+                <h5 class="card-title text-primary fw-bold">
+                    {{ gr.title }}
+                </h5>
+
+                <p class="text-muted small mb-3">
+                    {{ gr.description|truncatewords:20 }}
+                </p>
+
+                <ul class="list-group list-group-flush mb-3">
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Guruh hajmi:</span>
+                        <span class="badge text-bg-secondary px-3">{{ gr.count }}</span>
+                    </li>
+
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>O‘quvchilar soni:</span>
+                        <span class="badge text-bg-success px-3">{{ gr.student_count }}</span>
+                    </li>
+
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Xona:</span>
+                        <span class="badge text-bg-dark px-3">{{ gr.room }}</span>
+                    </li>
+
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Kurs:</span>
+                        <span class="badge text-bg-info px-3">{{ gr.course }}</span>
+                    </li>
+
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Tarih:</span>
+                        <span class="badge text-bg-dark px-3">{{ gr.create_at }}</span>
+                    </li>
+                </ul>
+
+                <a href="#" class="btn btn-primary w-100 rounded-3">
+                    Batafsil
+                </a>
+
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

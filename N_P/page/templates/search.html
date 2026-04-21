@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">🔎 "{{ query }}" uchun natijalar</h2>
+
+<div class="container">
+<div class="row">
+
+{% for book in results %}
+
+<div class="col-md-3 mb-4">
+<div class="card shadow-sm h-100 text-center p-3">
+
+<img src="{{ book.image.url }}" class="card-img-top" style="height:200px; object-fit:contain;">
+
+<div class="card-body">
+
+<h5 class="card-title">{{ book.title }}</h5>
+
+<p>✍ {{ book.author }}</p>
+<p>💰 {{ book.price }} so'm</p>
+<p>📦 {{ book.quantity }} dona</p>
+
+<a href="#" class="btn btn-primary w-100">Sotib olish</a>
+
+</div>
+</div>
+</div>
+
+{% empty %}
+
+<h4 class="text-center">❌ Hech narsa topilmadi</h4>
+
+{% endfor %}
+
+</div>
+</div>
+
+{% endblock %}
